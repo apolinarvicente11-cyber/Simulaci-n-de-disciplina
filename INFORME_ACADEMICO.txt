@@ -1,11 +1,11 @@
 QUEUELAB · SIMULACIÓN DE UNA PIZZERÍA PARA LLEVAR
 Borrador para Investigación de Operaciones
 
-Institución: _____________________________________________
-Docente: _________________________________________________
-Integrante 1: ___________________________________________
-Integrante 2: ___________________________________________
-Integrante 3: ___________________________________________
+Institución: Instituto Tecnologico de Iguala
+Docente:Castillo Ortíz Sindya Yadira
+Integrante 1: Vicente Azael ___________________________________________
+Integrante 2: Ramses___________________________________________
+Integrante 3: Diego Angel___________________________________________
 Integrante 4: ___________________________________________
 Repositorio GitHub: ______________________________________
 Ejecutable: ______________________________________________
