@@ -1,0 +1,108 @@
+QUEUELAB · SIMULACIÓN DE UNA PIZZERÍA PARA LLEVAR
+Borrador para Investigación de Operaciones
+
+Institución: _____________________________________________
+Docente: _________________________________________________
+Integrante 1: ___________________________________________
+Integrante 2: ___________________________________________
+Integrante 3: ___________________________________________
+Integrante 4: ___________________________________________
+Repositorio GitHub: ______________________________________
+Ejecutable: ______________________________________________
+Video: ___________________________________________________
+Fecha: ___________________________________________________
+
+Objetivo general
+Analizar el orden de preparación, la espera y el uso de estaciones en una pizzería
+con los modelos M/M/1, M/M/c, M/M/1/K y M/M/c/K.
+
+Objetivos específicos
+1. Relacionar las llegadas y salidas con los cambios de estado n.
+2. Comparar FIFO, LIFO, SIRO y prioridad no expropiativa.
+3. Contrastar indicadores experimentales con una referencia teórica.
+4. Documentar el efecto de la capacidad sobre el rechazo y la espera.
+
+Marco teórico
+Las llegadas Poisson producen tiempos entre arribos exponenciales. Cada
+estación sirve a un cliente con tiempo exponencial de media 1/μ. Las
+llegadas generan nacimientos al admitirse. Las salidas de clientes atendidos
+generan muertes con tasa total min(n,c)μ. Con cupo finito, la tasa de nacimiento
+es cero en K y se pueden producir rechazos.
+
+L mide la población media del sistema y Lq la fila media. W es el tiempo
+medio de permanencia y Wq la espera media. La ley de Little relaciona L y W,
+y Lq y Wq, mediante la tasa efectiva en unidades compatibles.
+
+Metodología
+Cada cliente representa un pedido y cada estación representa un servidor.
+El horno se ilustra en el plano. La capacidad de servicio se determina por
+el número de estaciones y la tasa μ de cada una.
+Se empleó un calendario de eventos futuros ordenado por tiempo simulado.
+Las ocupaciones, el tamaño de la fila y las probabilidades de estado se
+integraron en el tiempo. Los promedios de espera, servicio y permanencia
+usaron atenciones completas. En el comparador se compartieron las semillas
+de llegadas y los requisitos de servicio entre modelos dentro de cada
+repetición, manteniendo repeticiones independientes.
+
+Experimento 1. Ejemplo de los apuntes
+M/M/1, FIFO, λ = 10/h y μ = 15/h, con una estación. Una corrida de
+480 min, calentamiento 0, semilla 2026, produjo 70 intentos de llegada,
+70 atenciones completas, 0 rechazos y 0 pendientes.
+
+Medida                  Teoría         Corrida
+Utilización             66.6667 %      60.7323 %
+P₀                       0.3333         0.3927
+L                        2.0000         1.4361
+Lq                       1.3333         0.8287
+W                       12.0000 min     9.8473 min
+Wq                       8.0000 min     5.6828 min
+Servicio                 4.0000 min     4.1645 min
+
+Experimento 2. Variación de capacidad
+Comparación FIFO con λ = 10/h, μ = 15/h por estación, c = 3 en los
+modelos multicanal y K = 10 en los modelos finitos. Se realizaron 12
+corridas de 480 min por modelo, sin calentamiento, semilla inicial 2026.
+
+Modelo      Atenciones      Rechazos       Wq (min)       Ocupación
+M/M/1           80.0833        0.0000         5.9016         67.0818 %
+M/M/c           81.5833        0.0000         0.0726         22.8028 %
+M/M/1/K         80.0000        0.0833         5.8811         66.9918 %
+M/M/c/K         81.5833        0.0000         0.0726         22.8028 %
+
+Análisis
+La espera de una corrida que inicia vacía puede diferir de la referencia
+estacionaria. La igualdad entre el experimento y la teoría es una propiedad
+aproximada de observaciones suficientemente largas, sujeta al azar.
+En este escenario el modelo de una estación usa una proporción mayor de
+su capacidad. Tres estaciones reducen notablemente Wq. Con K = 10, los
+rechazos fueron poco frecuentes en la demanda ensayada. Los dos modelos
+multicanal dieron los mismos resultados en estas repeticiones porque el
+límite K nunca impidió una admisión en esa configuración.
+
+Conclusiones
+La capacidad debe evaluarse con espera, rechazo, ocupación y número de
+estaciones en conjunto. Conviene simular más repeticiones y escenarios
+próximos a saturación para analizar un capacidad del local adecuado.
+
+Limitaciones
+Tasas constantes, fuentes Poisson y servicios exponenciales. Una sola
+corrida representa un resultado aleatorio de horizonte finito. El modelo
+ilimitado con λ ≥ cμ no tiene equilibrio estacionario. No se calculan
+fórmulas específicas de espera por clase de prioridad.
+
+Referencias
+- Apunte ok Teoría de Líneas de Espera, ejemplo de la caja de una farmacia.
+- Rúbrica de Evaluación. Simulación gráfica de líneas de espera.
+- Hillier y Lieberman. Introducción a la investigación de operaciones.
+- Taha. Investigación de operaciones.
+- Winston. Investigación de operaciones: aplicaciones y algoritmos.
+
+Autoevaluación. Asignar según contribuciones reales, con un total máximo
+de 32 puntos entre los cuatro integrantes.
+
+Integrante          Puntos asignados        Evidencias u observaciones
+________________    ________________        ___________________________
+________________    ________________        ___________________________
+________________    ________________        ___________________________
+________________    ________________        ___________________________
+TOTAL               ________________
